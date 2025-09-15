@@ -56,14 +56,14 @@ const nfpServicesMeasure = [
 ];
 
 const startupServices = [
-  { id: "su-1", title: "Idea Validation", secondaryTitle: "Test your idea", description: "Brainstorming workshops, viability and social impact assessment, market demand.", icon: <Rocket /> },
-  { id: "su-2", title: "Strategic Planning", secondaryTitle: "Strategic Planning", description: "Shape your vision, mission, and values into a clear strategic plan for long-term growth.", icon: <CheckCircle /> },
-  { id: "su-3", title: "Legal & Governance", secondaryTitle: "Legal & Governance", description: "Structure setup, ACNC registration, constitution, board duties.", icon: <Scale /> },
-  { id: "su-4", title: "Funding & Revenue", secondaryTitle: "Funding & Revenue", description: "Identify grants, philanthropy, and earned income streams.", icon: <DollarSign /> },
-  { id: "su-5", title: "Pitching", secondaryTitle: "Pitch with Impact", description: "Build showcase decks and narratives that resonate with funders.", icon: <FileText /> },
-  { id: "su-6", title: "Networking", secondaryTitle: "Networks & Partnerships", description: "Warm introductions into our 250+ stakeholder network.", icon: <Users /> },
-  { id: "su-7", title: "Branding", secondaryTitle: "Branding & Market Fit", description: "Define your identity and positioning.", icon: <Target /> },
-  { id: "su-8", title: "HR", secondaryTitle: "HR and Staffing", description: "Plan roles and responsibilities for early growth.", icon: <ClipboardList /> }
+  { id: "su-1", title: "Test your idea", description: "Brainstorming workshops, viability and social impact assessment, market demand.", icon: <Rocket /> },
+  { id: "su-2", title: "Strategic Planning", description: "Shape your vision, mission, and values into a clear strategic plan for long-term growth.", icon: <CheckCircle /> },
+  { id: "su-3", title: "Legal & Governance", description: "Structure setup, ACNC registration, constitution, board duties.", icon: <Scale /> },
+  { id: "su-4", title: "Funding & Revenue", description: "Identify grants, philanthropy, and earned income streams.", icon: <DollarSign /> },
+  { id: "su-5", title: "Pitch with Impact", description: "Build showcase decks and narratives that resonate with funders.", icon: <FileText /> },
+  { id: "su-6", title: "Networks & Partnerships", description: "Warm introductions into our 250+ stakeholder network.", icon: <Users /> },
+  { id: "su-7", title: "Branding & Market Fit", description: "Define your identity and positioning.", icon: <Target /> },
+  { id: "su-8", title: "HR and Staffing", description: "Plan roles and responsibilities for early growth.", icon: <ClipboardList /> }
 ];
 
 type Service = { id: string, title: string, secondaryTitle?: string, description: string, icon: React.ReactNode };
