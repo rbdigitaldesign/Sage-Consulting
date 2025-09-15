@@ -14,12 +14,12 @@ import { CategoryBadge } from "@/components/ui/category-badge";
 const corporateServices = [
   { id: "corp-1", title: "Social Impact (CSR) Strategy", category: "Strategy", description: "Design a credible social impact strategy aligned with business objectives.", icon: <FileText /> },
   { id: "corp-6", title: "Legacy Programs", category: "Strategy", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
-  { id: "corp-2", title: "Social Impact Programs", category: "Impact", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
-  { id: "corp-4", title: "Partnership Brokering", category: "Impact", description: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <HeartHandshake /> },
-  { id: "corp-3", title: "Employee Engagement & Volunteering", category: "Activate", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <Users /> },
-  { id: "corp-5", title: "Innovation Labs", category: "Activate", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
-  { id: "corp-9", title: "Outsourced Specialist Expertise", category: "Activate", description: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
-  { id: "corp-10", title: "Stakeholder Engagement", category: "Activate", description: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support", icon: <MessageSquare /> },
+  { id: "corp-2", title: "Social Impact Programs", category: "Impact & Innovation", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
+  { id: "corp-4", title: "Partnership Brokering", category: "Impact & Innovation", description: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <HeartHandshake /> },
+  { id: "corp-3", title: "Employee Engagement & Volunteering", category: "Execution", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <Users /> },
+  { id: "corp-5", title: "Innovation Labs", category: "Execution", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
+  { id: "corp-9", title: "Outsourced Specialist Expertise", category: "Execution", description: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
+  { id: "corp-10", title: "Stakeholder Engagement", category: "Execution", description: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support", icon: <MessageSquare /> },
   { id: "corp-7", title: "Impact Measurement & Reporting", category: "Measure & Review", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
   { id: "corp-8", title: "Impact Storytelling & Communications", category: "Measure & Review", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
 ];
@@ -47,9 +47,9 @@ const startupServices = [
   { id: "su-5", title: "Pitch with Impact", category: "Execution", description: "Craft decks and stories that grab attention and win over funders.", icon: <FileText /> },
   { id: "su-6", title: "Network & Partnership Building", category: "Execution", description: "Tap into our 250+ strong network for warm introductions and connections.", icon: <Network /> },
   { id: "su-7", title: "Branding & Market Fit", category: "Execution", description: "Define your identity, messaging, and place in the market.", icon: <Target /> },
-  { id: "su-8", title: "People Power (HR & Volunteers)", category: "Execution", description: "Plan early roles, responsibilities, and volunteer needs to kickstart your team.", icon: <Users /> },
-  { id: "su-9", title: "Stakeholder & Community Engagement", category: "Execution", description: "Map out who matters most, how to reach them, and when.", icon: <ClipboardList /> },
-  { id: "su-10", title: "Flexible Support", category: "Execution", description: "On-demand expert help when you need it — cutting costs and speeding up launch.", icon: <BookUser /> }
+  { id: "su-8", "title": "People Power (HR & Volunteers)", category: "Execution", description: "Plan early roles, responsibilities, and volunteer needs to kickstart your team.", icon: <Users /> },
+  { id: "su-9", "title": "Stakeholder & Community Engagement", category: "Execution", description: "Map out who matters most, how to reach them, and when.", icon: <ClipboardList /> },
+  { id: "su-10", "title": "Flexible Support", category: "Execution", description: "On-demand expert help when you need it — cutting costs and speeding up launch.", icon: <BookUser /> }
 ];
 
 const servicesByAudience = {
@@ -70,18 +70,6 @@ function ServiceCard({
   onToggle: () => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-
-  // Collapse when clicking outside the entire grid
-  useEffect(() => {
-    function onDocClick(e: MouseEvent) {
-      if (isExpanded && cardRef.current && !cardRef.current.contains(e.target as Node)) {
-        // This check is tricky. The parent will handle closing.
-      }
-    }
-    document.addEventListener("click", onDocClick);
-    return () => document.removeEventListener("click", onDocClick);
-  }, [isExpanded, onToggle]);
-
 
   return (
     <div
@@ -108,13 +96,13 @@ function ServiceCard({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
             {service.icon}
           </div>
-          <h3 className="font-headline text-xl text-primary">{service.title}</h3>
+          <h3 className="font-headline text-2xl text-primary md:text-3xl">{service.title}</h3>
           <CategoryBadge label={service.category} />
         </div>
 
         {/* BACK */}
-        <div className="absolute inset-0 rounded-lg bg-card p-6 text-left [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <p className="text-sm text-muted-foreground">{service.description}</p>
+        <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-card p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <p className="text-base text-muted-foreground">{service.description}</p>
           <CategoryBadge label={service.category} />
         </div>
       </div>
@@ -125,7 +113,7 @@ function ServiceCard({
 
 export function ServicesSection() {
   const { segment } = useSegment();
-  const services = servicesByAudience[segment] || startupServices;
+  const services = servicesByAudience[segment as keyof typeof servicesByAudience] || startupServices;
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
