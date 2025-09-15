@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { AudienceGuard } from "@/components/audience-guard";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { CheckCircle, BarChart, Users, FileText, Rocket, Building, HeartHandshake, Scale, DollarSign, Target, ClipboardList, Briefcase, Award, Gem, Shield, GitBranch, Lightbulb } from "lucide-react";
+import { CheckCircle, BarChart, Users, FileText, Rocket, Building, HeartHandshake, Scale, DollarSign, Target, ClipboardList, Briefcase, Award, Gem, Shield, GitBranch, Lightbulb, UserCheck, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -22,6 +22,8 @@ const corporateServicesImpact = [
 const corporateServicesActivate = [
     { id: "corp-3", title: "Activate", secondaryTitle: "Employee Engagement & Volunteering", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <HeartHandshake /> },
     { id: "corp-5", title: "Activate", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
+    { id: "corp-9", title: "Activate", secondaryTitle: "Outsourced Specialist Expertise", description: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
+    { id: "corp-10", title: "Activate", secondaryTitle: "Stakeholder Engagement", description: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support", icon: <MessageSquare /> },
 ];
 
 const corporateServicesMeasure = [
