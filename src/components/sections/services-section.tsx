@@ -93,10 +93,10 @@ function ServiceCard({
       >
         {/* FRONT */}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-lg bg-card p-6 text-center [backface-visibility:hidden]">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <div className="absolute top-6 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
             {service.icon}
           </div>
-          <h3 className="font-headline text-2xl text-primary">{service.title}</h3>
+          <h3 className="mt-16 font-headline text-2xl text-primary">{service.title}</h3>
           <CategoryBadge label={service.category} />
         </div>
 
