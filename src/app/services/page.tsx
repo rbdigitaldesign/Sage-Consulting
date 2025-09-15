@@ -52,13 +52,16 @@ const servicesData = {
   Corporate: {
     title: "For-Profits / Corporate Organisations",
     services: [
-        { title: "Social Impact/CSR Audits & Reviews", details: "May includes current state analysis, gap mapping" },
-        { title: "Social Impact/CSR Strategy Design", details: "From one-off initiatives through to long-term systemic change" },
-        { title: "Employee Engagement Programs", details: "May include volunteering, workplace giving, innovation sprints" },
-        { title: "Strategically Aligned Not-For-Profit Partnerships", details: "Matching with aligned organisations and partnership design." },
-        { title: "Impact measurement, SROI frameworks & transparent reporting", details: "May include KPI sets and data plans, SROI modelling, and assurance-ready reporting packs" },
-        { title: "Storytelling & communications support", details: "Marketing strategies that include impact reports, media, internal comms" },
-        { title: "Outsourced Specialist Expertise", details: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation." }
+      { title: "Social Impact Strategy Design", details: "Design a credible social impact strategy aligned with business objectives." },
+      { title: "Legacy Programs", details: "Build flagship initiatives that last beyond one-off campaigns." },
+      { title: "Social Impact Programs", details: "Co-create high-impact social initiatives with clear goals and outcomes." },
+      { title: "Partnership Brokering", details: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations." },
+      { title: "Employee Engagement & Volunteering", details: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention." },
+      { title: "Innovation Labs", details: "Innovation workshops to pilot new approaches with measurable benefits." },
+      { title: "Outsourced Specialist Expertise", details: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation." },
+      { title: "Stakeholder Engagement", details: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support" },
+      { title: "Impact Measurement & Reporting", details: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks." },
+      { title: "Impact Storytelling & Communications", details: "Share social impact results with customers, boards, and stakeholders." },
     ],
   }
 };
