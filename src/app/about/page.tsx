@@ -159,7 +159,7 @@ export default function AboutPage() {
 
                 {/* Looking Ahead Section */}
                 <section>
-                    <div className="rounded-lg p-8" style={{ backgroundColor: '#DCE5E2' }}>
+                    <div className="rounded-lg bg-white p-8">
                         <div className="space-y-6 text-center">
                             <h3 className="font-headline text-3xl font-bold text-primary">Looking Ahead</h3>
                             <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
