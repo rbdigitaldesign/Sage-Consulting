@@ -28,7 +28,6 @@ export function ServiceCard({
   const cardId = `svc-card-${id}`;
   const contentId = `svc-content-${id}`;
 
-  // Close if user clicks outside
   React.useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       const el = document.getElementById(cardId);
@@ -38,7 +37,6 @@ export function ServiceCard({
     return () => document.removeEventListener("click", onDocClick);
   }, [cardId]);
 
-  // Keyboard support
   const onKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -49,19 +47,20 @@ export function ServiceCard({
   };
 
   const dur = 0.22;
-  const frontKey = "front";
-  const backKey = "back";
 
   return (
     <li role="listitem" className={clsx("relative", className)}>
       <div
         id={cardId}
         className={clsx(
+          // Base look
           "relative overflow-hidden rounded-2xl bg-card ring-1 ring-black/5 shadow-sm",
-          "transition-shadow hover:shadow-md focus-within:shadow-md"
+          // Stronger hover/active feedback on the whole card
+          "transition-transform duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg hover:ring-primary/25",
+          "focus-within:shadow-lg focus-within:ring-primary/25"
         )}
       >
-        {/* Persistent category badge (stays put for both states) */}
+        {/* Keep the badge fixed and outside of animations */}
         {category && (
           <span
             aria-hidden="true"
@@ -71,7 +70,7 @@ export function ServiceCard({
           </span>
         )}
 
-        {/* One interactive surface that toggles states */}
+        {/* Single interactive surface */}
         <button
           type="button"
           aria-expanded={open}
@@ -83,64 +82,74 @@ export function ServiceCard({
             "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           )}
         >
-          {/* Fixed stage to prevent layout jumps; tweak min-h if ever needed */}
-          <div className="relative min-h-[18rem] sm:min-h-[19rem] p-6">
+          {/* Fixed height = squarer look; tweak numbers if ever needed */}
+          <div className="relative h-[19rem] sm:h-[20rem] p-6">
             <AnimatePresence initial={false} mode="wait">
               {!open ? (
+                /* FRONT — dissolve in/out */
                 <motion.div
-                  key={frontKey}
-                  initial={reduce ? {} : { opacity: 0, scale: 0.98, y: 2 }}
+                  key="front"
+                  initial={reduce ? {} : { opacity: 0, scale: 0.985, y: 2 }}
                   animate={reduce ? {} : { opacity: 1, scale: 1, y: 0 }}
-                  exit={reduce ? {} : { opacity: 0, scale: 0.98, y: -2 }}
+                  exit={reduce ? {} : { opacity: 0, scale: 0.985, y: -2 }}
                   transition={{ duration: dur, ease: "easeOut" }}
-                  className="absolute inset-0 grid grid-rows-[64px_auto_1fr] items-start justify-items-center"
+                  className="absolute inset-0"
                   aria-hidden={open}
                 >
-                  {/* Icon (decorative) */}
-                  <div className="row-start-1 grid place-items-center">
-                    {icon ? (
-                      <span
-                        aria-hidden="true"
-                        className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"
-                      >
-                        <span aria-hidden="true" className="[&>svg]:h-6 [&>svg]:w-6">
-                          {icon}
+                  {/* Even vertical layout: icon, title, free space */}
+                  <div className="grid h-full w-full grid-rows-[72px_auto_1fr] items-start justify-items-center">
+                    {/* Icon (consistent sizing/placement) */}
+                    <div className="row-start-1 grid place-items-center">
+                      {icon ? (
+                        <span
+                          aria-hidden="true"
+                          className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"
+                        >
+                          <span aria-hidden="true" className="[&>svg]:h-6 [&>svg]:w-6">
+                            {icon}
+                          </span>
                         </span>
-                      </span>
-                    ) : (
-                      <span aria-hidden="true" className="h-14" />
-                    )}
+                      ) : (
+                        <span aria-hidden="true" className="h-14" />
+                      )}
+                    </div>
+
+                    {/* Title (centered, consistent spacing) */}
+                    <h3 className="row-start-2 mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
+                      {title}
+                    </h3>
+
+                    {/* Screenreader hint */}
+                    <span className="sr-only">
+                      Press Enter or Space to show more details. Press Escape to collapse.
+                    </span>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="row-start-2 mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
-                    {title}
-                  </h3>
-
-                  <span id={`${contentId}-hint`} className="sr-only">
-                    Press Enter or Space to show more details. Press Escape to collapse.
-                  </span>
                 </motion.div>
               ) : (
+                /* BACK — dissolve in/out */
                 <motion.div
-                  key={backKey}
+                  key="back"
                   id={contentId}
                   role="region"
                   aria-label={`${title} details`}
-                  initial={reduce ? {} : { opacity: 0, scale: 0.98, y: -2 }}
+                  initial={reduce ? {} : { opacity: 0, scale: 0.985, y: -2 }}
                   animate={reduce ? {} : { opacity: 1, scale: 1, y: 0 }}
-                  exit={reduce ? {} : { opacity: 0, scale: 0.98, y: 2 }}
+                  exit={reduce ? {} : { opacity: 0, scale: 0.985, y: 2 }}
                   transition={{ duration: dur, ease: "easeOut" }}
-                  className="absolute inset-0 grid content-center"
+                  className="absolute inset-0"
                 >
-                  <div className="rounded-xl bg-card/95 p-1 text-center">
-                    <h4 className="font-headline text-lg md:text-xl text-foreground">{title}</h4>
-                    {summary && (
-                      <p className="mt-2 text-sm md:text-base leading-relaxed text-muted-foreground mx-auto max-w-[34ch]">
-                        {summary}
-                      </p>
-                    )}
-                    <p className="sr-only">Press Escape to collapse this panel.</p>
+                  <div className="grid h-full w-full content-center justify-items-center">
+                    <div className="max-w-[36ch] text-center">
+                      <h4 className="font-headline text-lg md:text-xl text-foreground">
+                        {title}
+                      </h4>
+                      {summary && (
+                        <p className="mt-2 text-sm md:text-base leading-relaxed text-muted-foreground">
+                          {summary}
+                        </p>
+                      )}
+                      <p className="sr-only">Press Escape to collapse this panel.</p>
+                    </div>
                   </div>
                 </motion.div>
               )}
