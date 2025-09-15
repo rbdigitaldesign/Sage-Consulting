@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { AudienceGuard } from "@/components/audience-guard";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { CheckCircle, BarChart, Users, FileText, Rocket, Building, HeartHandshake, Scale, DollarSign, Target, ClipboardList, Briefcase, Award, Gem, Shield, GitBranch, Lightbulb, UserCheck, MessageSquare } from "lucide-react";
+import { CheckCircle, BarChart, Users, FileText, Rocket, Building, HeartHandshake, Scale, DollarSign, Target, ClipboardList, Briefcase, Award, Gem, Shield, GitBranch, Lightbulb, UserCheck, MessageSquare, Network, BrainCircuit, BookUser } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -51,19 +51,21 @@ const nfpServicesImpactAndPrograms = [
 ];
 
 const nfpServicesMeasure = [
-    { id: "nfp-7", title: "Measure & Review", secondaryTitle: "Impact Measurement & Reporting Frameworks", description: "Social Impact measures and outcomes, clear impact indicators, data collection and reporting cadence. ", icon: <ClipboardList /> },
+    { id: "nfp-7", title: "Measure & Review", secondaryTitle: "Measure & Review", description: "Social Impact measures and outcomes, clear impact indicators, data collection and reporting cadence. ", icon: <ClipboardList /> },
     { id: "nfp-12", title: "Measure & Review", secondaryTitle: "Impact Reporting Collateral", description: "Create stakeholder updates and annual reports that highlight outcomes and build trust.", icon: <FileText /> },
 ];
 
 const startupServices = [
-  { id: "su-1", title: "Test your idea", description: "Brainstorming workshops, viability and social impact assessment, market demand.", icon: <Rocket /> },
-  { id: "su-2", title: "Strategic Planning", description: "Shape your vision, mission, and values into a clear strategic plan for long-term growth.", icon: <CheckCircle /> },
-  { id: "su-3", title: "Legal & Governance", description: "Structure setup, ACNC registration, constitution, board duties.", icon: <Scale /> },
-  { id: "su-4", title: "Funding & Revenue", description: "Identify grants, philanthropy, and earned income streams.", icon: <DollarSign /> },
-  { id: "su-5", title: "Pitch with Impact", description: "Build showcase decks and narratives that resonate with funders.", icon: <FileText /> },
-  { id: "su-6", title: "Networks & Partnerships", description: "Warm introductions into our 250+ stakeholder network.", icon: <Users /> },
-  { id: "su-7", title: "Branding & Market Fit", description: "Define your identity and positioning.", icon: <Target /> },
-  { id: "su-8", title: "HR and Staffing", description: "Plan roles and responsibilities for early growth.", icon: <ClipboardList /> }
+  { id: "su-1", title: "Test Your Idea", description: "Check if your concept stacks up with sector insights, competitor scans, common pitfalls, and clever shortcuts.", icon: <Rocket /> },
+  { id: "su-2", title: "Strategic Planning", description: "Turn your vision, mission, and values into a practical plan for growth.", icon: <BrainCircuit /> },
+  { id: "su-3", title: "Legal & Governance Foundations", description: "Get the essentials sorted — structure setup, ACNC registration, constitution, and board duties.", icon: <Scale /> },
+  { id: "su-4", title: "Funding Pathways & Revenue Streams", description: "Explore grants, philanthropy, sponsorship, fundraising, and creative ways to bring money in.", icon: <DollarSign /> },
+  { id: "su-5", title: "Pitch with Impact", description: "Craft decks and stories that grab attention and win over funders.", icon: <FileText /> },
+  { id: "su-6", title: "Network & Partnership Building", description: "Tap into our 250+ strong network for warm introductions and connections.", icon: <Network /> },
+  { id: "su-7", title: "Branding & Market Fit", description: "Define your identity, messaging, and place in the market.", icon: <Target /> },
+  { id: "su-8", title: "People Power (HR & Volunteers)", description: "Plan early roles, responsibilities, and volunteer needs to kickstart your team.", icon: <Users /> },
+  { id: "su-9", title: "Stakeholder & Community Engagement", description: "Map out who matters most, how to reach them, and when.", icon: <ClipboardList /> },
+  { id: "su-10", title: "Flexible Support", description: "On-demand expert help when you need it — cutting costs and speeding up launch.", icon: <BookUser /> }
 ];
 
 type Service = { id: string, title: string, secondaryTitle?: string, description: string, icon: React.ReactNode };
@@ -232,7 +234,7 @@ export function ServicesSection() {
                  <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Practical strategies and solutions to bring clarity to your vision</p>
             </div>
             <div className="mt-12">
-                {renderServiceGrid(startupServices)}
+                {renderServiceGrid(startupServices, "grid-cols-1 md:grid-cols-2 lg:grid-cols-5")}
             </div>
         </AudienceGuard>
       </div>
