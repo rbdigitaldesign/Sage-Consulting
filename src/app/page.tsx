@@ -75,7 +75,7 @@ export default function Home() {
               />
             </div>
             <p className="mt-2 text-sm text-center text-muted-foreground">
-              Corporate Philanthropy Statistics for Businesses
+              Credit Source: https://recharity.ca/corporate-philanthropy/
             </p>
           </div>
           <ServicesSection />
