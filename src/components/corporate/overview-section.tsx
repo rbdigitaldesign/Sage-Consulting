@@ -50,7 +50,7 @@ export default function CorporateOverviewSection() {
         <div className="mt-8 grid gap-8 md:grid-cols-3">
              <div className="text-center">
                 <h4 className="mt-4 font-headline text-xl font-semibold text-primary">Assess</h4>
-                <p className="mt-2 text-muted-foreground">Review your social investment returns, map gaps against global standards, and gather stakeholder input.</p>
+                <p className="mt-2 text-muted-foreground">Review social investment returns, map gaps against global standards, and gather stakeholder input.</p>
             </div>
             <div className="text-center">
                 <h4 className="mt-4 font-headline text-xl font-semibold text-primary">Align</h4>
