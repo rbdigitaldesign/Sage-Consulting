@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -8,11 +7,11 @@ import clsx from "clsx";
 type Category = "Strategy" | "Execution" | "Impact & Innovation" | "Measure & Review";
 
 export type ServiceCardProps = {
-  id: string;                  // unique id
-  title: string;               // service name (front & expanded header)
-  summary?: string;            // short descriptive copy (expanded)
-  icon?: React.ReactNode;      // decorative icon (lucide/react)
-  category?: Category;         // badge text
+  id: string;
+  title: string;
+  summary?: string;
+  icon?: React.ReactNode;
+  category?: Category;
   className?: string;
 };
 
@@ -28,7 +27,7 @@ export function ServiceCard({
   const reduce = useReducedMotion();
   const contentId = `svc-content-${id}`;
 
-  // Close if user clicks outside any card
+  // Close this card when clicking anywhere outside of it
   React.useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       const el = document.getElementById(`svc-card-${id}`);
@@ -38,13 +37,14 @@ export function ServiceCard({
     return () => document.removeEventListener("click", onDocClick);
   }, [id]);
 
-  // Keyboard support
+  // Keyboard support (Enter/Space toggle, Esc collapses)
   const onKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       setOpen((v) => !v);
+    } else if (e.key === "Escape") {
+      setOpen(false);
     }
-    if (e.key === "Escape") setOpen(false);
   };
 
   return (
@@ -52,11 +52,11 @@ export function ServiceCard({
       <div
         id={`svc-card-${id}`}
         className={clsx(
-          "relative rounded-2xl bg-card shadow-sm ring-1 ring-black/5",
-          "transition-shadow hover:shadow-md focus-within:shadow-md"
+          "relative rounded-2xl bg-card shadow-sm ring-1 ring-black/5 transition-shadow",
+          "hover:shadow-md focus-within:shadow-md"
         )}
       >
-        {/* Persistent category badge (not animated) */}
+        {/* Persistent category badge: not part of any animation */}
         {category && (
           <span
             aria-hidden="true"
@@ -66,27 +66,29 @@ export function ServiceCard({
           </span>
         )}
 
-        {/* The clickable surface */}
+        {/* Clickable front surface (reserve space for the badge with extra bottom padding) */}
         <button
           type="button"
           aria-expanded={open}
           aria-controls={contentId}
+          aria-describedby={`${contentId}-hint`}
           onClick={() => setOpen((v) => !v)}
           onKeyDown={onKeyDown}
           className={clsx(
-            "group grid w-full grid-rows-[64px_auto] items-start rounded-2xl p-6 text-left",
+            "group grid w-full grid-rows-[64px_auto] items-start rounded-2xl px-6 pt-6 pb-12 text-left",
             "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            "transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0"
+            "transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0",
+            // give a consistent closed height that works for wrapped titles
+            "min-h-[220px] sm:min-h-[232px]"
           )}
         >
-          {/* Icon row (consistent sizing & alignment) */}
+          {/* Icon row — consistent size/alignment */}
           <div className="grid place-items-center">
             {icon ? (
               <span
                 aria-hidden="true"
                 className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"
               >
-                {/* Ensure any SVG is decorative */}
                 <span aria-hidden="true" className="[&>svg]:h-6 [&>svg]:w-6">
                   {icon}
                 </span>
@@ -101,13 +103,13 @@ export function ServiceCard({
             {title}
           </h3>
 
-          {/* Invisible helper for SR users */}
-          <span className="sr-only">
-            Press Enter or Space to {open ? "collapse" : "expand"} details for {title}.
+          {/* SR-only hint */}
+          <span id={`${contentId}-hint`} className="sr-only">
+            Press Enter or Space to {open ? "collapse" : "expand"} details for {title}. Press Escape to collapse.
           </span>
         </button>
 
-        {/* Smooth expand/collapse (no flip). Keeps badge outside of animation. */}
+        {/* Smooth expand/collapse panel (no flip). Badge remains pinned outside this region. */}
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
@@ -121,9 +123,11 @@ export function ServiceCard({
               className="overflow-hidden"
             >
               <div className="px-6 pb-6 pt-0">
-                  <p className="text-balance text-sm leading-relaxed text-muted-foreground text-center">
+                <div className="rounded-xl bg-card/95 p-4 ring-1 ring-black/5">
+                  <p className="text-balance text-center text-sm leading-relaxed text-muted-foreground">
                     {summary}
                   </p>
+                </div>
               </div>
             </motion.div>
           )}

@@ -79,3 +79,19 @@ html, body {
 h3 {
   word-break: break-word;
 }
+
+/* Keep long titles tidy and prevent badge collisions */
+h3 { word-break: break-word; }
+
+/* SR-only utility (if not already present) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
