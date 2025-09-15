@@ -106,7 +106,7 @@ export default function StartupHowWeWork() {
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <EngageCard title="Fit call" text="20 - 30 minutes call - Quick advice + recommended next steps. If aligned, we start your sprint." cta serviceSlug="fit-call"/>
           <EngageCard title="Starter sprint" text="1 – 2 workshops + light research. Structure guidance and risk mapping, 30/60/90-day plan + hand-off call." cta serviceSlug="starter-sprint" />
-          <EngageCard title="Ongoing Advisory & Project Management" text="External expertise to run giving programs, and report impact." cta serviceSlug="ongoing-advisory" />
+          <EngageCard title="Ongoing Advisory & Project Management" text="Ongoing check-ins, review of pitches and key decisions, and introductions where appropriate." cta serviceSlug="ongoing-advisory" />
         </div>
       </Motion>
     </section>

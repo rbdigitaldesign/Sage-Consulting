@@ -106,7 +106,7 @@ export default function CorporateOverviewSection() {
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <EngageCard title="Social Impact Review" text="Assess and review your social impact strategy (CSR), with clear pathways to prioritise impact and ROI." cta serviceSlug="strategy-review"/>
           <EngageCard title="Grant, Impact or Legacy Program Sprint" text="Design a tailored, high-impact program with a clear activation plan." cta serviceSlug="program-sprint"/>
-          <EngageCard title="Ongoing Advisory & Project Management" text="External expertise to run giving programs, and report impact." cta serviceSlug="ongoing-advisory"/>
+          <EngageCard title="Ongoing Advisory & Project Management" text="Ongoing check-ins, review of pitches and key decisions, and introductions where appropriate." cta serviceSlug="ongoing-advisory"/>
         </div>
       </Motion>
     </section>
