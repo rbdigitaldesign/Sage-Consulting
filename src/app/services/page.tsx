@@ -52,7 +52,7 @@ const servicesData = {
   Corporate: {
     title: "For-Profits / Corporate Organisations",
     services: [
-      { title: "Social Impact Strategy Design", details: "Design a credible social impact strategy aligned with business objectives." },
+      { title: "Social Impact (CSR) Design", details: "Design a credible social impact strategy aligned with business objectives." },
       { title: "Legacy Programs", details: "Build flagship initiatives that last beyond one-off campaigns." },
       { title: "Social Impact Programs", details: "Co-create high-impact social initiatives with clear goals and outcomes." },
       { title: "Partnership Brokering", details: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations." },
