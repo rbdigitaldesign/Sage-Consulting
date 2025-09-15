@@ -157,13 +157,15 @@ export default function AboutPage() {
                   </div>
                 </section>
 
-                {/* Placeholder Section */}
+                {/* Looking Ahead Section */}
                 <section>
-                    <div className="mt-12 space-y-6">
-                        <h3 className="font-headline text-3xl font-bold text-primary text-center">Looking Ahead</h3>
-                        <p className="text-lg text-muted-foreground">
-                            Sage Consultancy is powered directly by Rikki’s expertise, supported by a network of trusted collaborators. Over time, Sage will grow into a broader practice - bringing in additional consultants, sector specialists, and partners - while holding true to the same values: integrity, partnership, and measurable impact.
-                        </p>
+                    <div className="rounded-lg p-8" style={{ backgroundColor: '#DCE5E2' }}>
+                        <div className="space-y-6 text-center">
+                            <h3 className="font-headline text-3xl font-bold text-primary">Looking Ahead</h3>
+                            <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
+                                Sage Consultancy is powered directly by Rikki’s expertise, supported by a network of trusted collaborators. Over time, Sage will grow into a broader practice - bringing in additional consultants, sector specialists, and partners - while holding true to the same values: integrity, partnership, and measurable impact.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
