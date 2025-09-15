@@ -68,7 +68,7 @@ export default function Home() {
            <div className="container mx-auto max-w-6xl px-4 sm:px-6 md:px-8 py-12 md:py-16 text-center">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-xl">
               <Image
-                src="https://i.imgur.com/vwCLtv0.gif"
+                src="https://i.imgur.com/JTEecED.gif"
                 alt="Corporate Philanthropy Statistics for Businesses"
                 fill
                 className="object-contain"

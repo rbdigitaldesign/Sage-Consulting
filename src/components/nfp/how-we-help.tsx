@@ -34,7 +34,7 @@ export default function NfpHowWeHelp() {
       <Motion {...fade} className="mt-12 text-center">
         <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-xl">
           <Image
-            src="https://i.imgur.com/c6bnbZK.gif"
+            src="https://i.imgur.com/vTXyILq.gif"
             alt="Infographic about challenges for charities"
             fill
             className="object-contain"
