@@ -9,15 +9,24 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const corporateServices = [
-  { id: "corp-1", title: "Strategy", secondaryTitle: "Social Impact Strategy", description: "Design a credible Social Impact strategy aligned with business objectives.", icon: <FileText /> },
-  { id: "corp-2", title: "Programs", secondaryTitle: "Social Impact Programs", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
-  { id: "corp-3", title: "Engagement", secondaryTitle: "Employee Engagement & Volunteering", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <HeartHandshake /> },
-  { id: "corp-4", title: "Partnerships", secondaryTitle: "Partnership Brokering", description: "Match you with credible, like-minded Not-For-Profit partners.", icon: <CheckCircle /> },
-  { id: "corp-5", title: "Innovation", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
-  { id: "corp-6", title: "Legacy", secondaryTitle: "Legacy Programs", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
-  { id: "corp-7", title: "Reporting", secondaryTitle: "Impact Measurement & Reporting", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
-  { id: "corp-8", title: "Communications", secondaryTitle: "Impact Storytelling & Communications", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
+const corporateServicesStrategy = [
+  { id: "corp-1", title: "Strategy", secondaryTitle: "Social Impact Strategy", description: "Design a credible social impact strategy aligned with business objectives.", icon: <FileText /> },
+  { id: "corp-6", title: "Strategy", secondaryTitle: "Legacy Programs", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
+];
+
+const corporateServicesImpact = [
+    { id: "corp-2", title: "Impact", secondaryTitle: "Social Impact Programs", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
+    { id: "corp-4", title: "Impact", secondaryTitle: "Partnership Brokering", description: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <CheckCircle /> },
+];
+
+const corporateServicesActivate = [
+    { id: "corp-3", title: "Activate", secondaryTitle: "Employee Engagement & Volunteering", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <HeartHandshake /> },
+    { id: "corp-5", title: "Activate", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
+];
+
+const corporateServicesMeasure = [
+    { id: "corp-7", title: "Measure & Review", secondaryTitle: "Impact Measurement & Reporting", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
+    { id: "corp-8", title: "Measure & Review", secondaryTitle: "Impact Storytelling & Communications", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
 ];
 
 const nfpServicesStrategy = [
@@ -139,8 +148,39 @@ export function ServicesSection() {
                 <h2 className="font-headline text-4xl font-bold text-primary">Our Services</h2>
                  <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Practical strategies and solutions to bring clarity to your vision</p>
             </div>
-            <div className="mt-12">
-                {renderServiceGrid(corporateServices)}
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {corporateServicesStrategy.map((service) => (
+                    <ServiceCard
+                        key={service.id}
+                        service={service}
+                        isRevealed={revealedCardId === service.id}
+                        onToggle={() => handleToggle(service.id)}
+                    />
+                ))}
+                {corporateServicesImpact.map((service) => (
+                    <ServiceCard
+                        key={service.id}
+                        service={service}
+                        isRevealed={revealedCardId === service.id}
+                        onToggle={() => handleToggle(service.id)}
+                    />
+                ))}
+                {corporateServicesActivate.map((service) => (
+                    <ServiceCard
+                        key={service.id}
+                        service={service}
+                        isRevealed={revealedCardId === service.id}
+                        onToggle={() => handleToggle(service.id)}
+                    />
+                ))}
+                {corporateServicesMeasure.map((service) => (
+                    <ServiceCard
+                        key={service.id}
+                        service={service}
+                        isRevealed={revealedCardId === service.id}
+                        onToggle={() => handleToggle(service.id)}
+                    />
+                ))}
             </div>
         </AudienceGuard>
 
