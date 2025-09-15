@@ -96,13 +96,13 @@ function ServiceCard({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
             {service.icon}
           </div>
-          <h3 className="font-headline text-2xl text-primary md:text-3xl">{service.title}</h3>
+          <h3 className="font-headline text-2xl text-primary">{service.title}</h3>
           <CategoryBadge label={service.category} />
         </div>
 
         {/* BACK */}
         <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-card p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <p className="text-base text-muted-foreground">{service.description}</p>
+          <p className="text-xl text-muted-foreground">{service.description}</p>
           <CategoryBadge label={service.category} />
         </div>
       </div>
