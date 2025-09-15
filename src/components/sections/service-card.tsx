@@ -92,14 +92,14 @@ export function ServiceCard({
                   initial={reduce ? {} : { opacity: 0, scale: 0.985, y: 2 }}
                   animate={reduce ? {} : { opacity: 1, scale: 1, y: 0 }}
                   exit={reduce ? {} : { opacity: 0, scale: 0.985, y: -2 }}
-                  transition={{ duration: dur, ease: "easeOut" }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
                   className="absolute inset-0"
                   aria-hidden={open}
                 >
-                  {/* Even vertical layout: icon, title, free space */}
-                  <div className="grid h-full w-full grid-rows-[72px_auto_1fr] items-start justify-items-center">
+                  {/* Center icon + title exactly in the tile */}
+                  <div className="flex h-full w-full flex-col items-center justify-center">
                     {/* Icon (consistent sizing/placement) */}
-                    <div className="row-start-1 grid place-items-center">
+                    <div className="grid place-items-center">
                       {icon ? (
                         <span
                           aria-hidden="true"
@@ -114,12 +114,12 @@ export function ServiceCard({
                       )}
                     </div>
 
-                    {/* Title (centered, consistent spacing) */}
-                    <h3 className="row-start-2 mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
+                    {/* Title */}
+                    <h3 className="mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
                       {title}
                     </h3>
 
-                    {/* Screenreader hint */}
+                    {/* SR hint (kept) */}
                     <span className="sr-only">
                       Press Enter or Space to show more details. Press Escape to collapse.
                     </span>
