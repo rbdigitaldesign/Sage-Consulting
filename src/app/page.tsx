@@ -47,6 +47,7 @@ export default function Home() {
               />
             </div>
           </div>
+          <ServicesSection />
           <StartupHowWeWork />
         </AudienceGuard>
 
@@ -55,11 +56,14 @@ export default function Home() {
           <HeroSection />
           <NfpIsThisYou />
           <NfpHowWeHelp />
+          <ServicesSection />
+          <NfpOverviewSection />
         </AudienceGuard>
 
         {/* --- CORPORATE FLOW --- */}
         <AudienceGuard segment="Corporate">
           <HeroSection />
+          <CorporateIsThisYou />
           <CorporateHowWeHelp />
            <div className="container mx-auto max-w-6xl px-4 sm:px-6 md:px-8 py-12 md:py-16 text-center">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-xl">
@@ -74,15 +78,7 @@ export default function Home() {
               Corporate Philanthropy Statistics for Businesses
             </p>
           </div>
-        </AudienceGuard>
-
-        <ServicesSection />
-        
-        <AudienceGuard segment="NFP">
-          <NfpOverviewSection />
-        </AudienceGuard>
-
-        <AudienceGuard segment="Corporate">
+          <ServicesSection />
           <CorporateOverviewSection />
         </AudienceGuard>
 
