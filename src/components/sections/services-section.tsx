@@ -92,26 +92,37 @@ function ServiceCard({
         )}
       >
         {/* FRONT */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-card p-6 text-center [backface-visibility:hidden]">
+        <div
+          className={cn(
+            "absolute inset-0 grid grid-rows-[64px_auto_1fr] justify-items-center items-start rounded-xl bg-card p-6 text-center backface-hidden"
+          )}
+        >
+          {/* Row 1: fixed-height icon row */}
           {service.icon ? (
-            <div
-              className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground mb-4 md:mb-5"
-            >
-              {service.icon}
+            <div className="row-start-1 row-end-2 grid place-items-center">
+              <div className="h-12 w-12 rounded-full bg-primary text-primary-foreground grid place-items-center">
+                {service.icon}
+              </div>
             </div>
-          ) : null}
-          <h3
-            className="font-headline text-lg sm:text-xl md:text-2xl leading-snug tracking-tight text-foreground text-center"
-          >
+          ) : (
+            <div className="row-start-1 row-end-2" />
+          )}
+
+          {/* Row 2: title (keeps multi-line titles tidy) */}
+          <h3 className="row-start-2 row-end-3 font-headline text-lg sm:text-xl md:text-2xl leading-snug tracking-tight text-foreground mt-3">
             {service.title}
           </h3>
-          <CategoryBadge label={service.category} />
+
+          {/* Row 3: free space (badge stays where you already render it) */}
+          <div className="row-start-3 row-end-4 w-full" />
+          
+          <CategoryBadge label={service.category} className="absolute bottom-3 right-3" />
         </div>
 
         {/* BACK */}
         <div className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-card p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <p className="text-muted-foreground">{service.description}</p>
-          <CategoryBadge label={service.category} />
+          <CategoryBadge label={service.category} className="absolute bottom-3 right-3" />
         </div>
       </div>
     </div>
