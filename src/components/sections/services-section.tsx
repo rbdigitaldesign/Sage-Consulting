@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -15,7 +16,7 @@ const corporateServices = [
   { id: "corp-4", title: "Partnerships", secondaryTitle: "Partnership Brokering", description: "Match you with credible, like-minded Not-For-Profit partners.", icon: <CheckCircle /> },
   { id: "corp-5", title: "Innovation", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
   { id: "corp-6", title: "Legacy", secondaryTitle: "Legacy Programs", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
-  { id: "corp-7", title: "Reporting", secondaryTitle: "Impact Measurement & Reporting", description: "Define Social ROI-aligned reporting frameworks.", icon: <BarChart /> },
+  { id: "corp-7", title: "Reporting", secondaryTitle: "Impact Measurement & Reporting", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
   { id: "corp-8", title: "Communications", secondaryTitle: "Impact Storytelling & Communications", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
 ];
 
@@ -29,7 +30,7 @@ const nfpServicesStrategy = [
 const nfpServicesExecution = [
   { id: "nfp-8", title: "Execution", secondaryTitle: "Philanthropy & Major Donor Engagement", description: "Secure high-value relationships to attract lasting partnerships.", icon: <Gem /> },
   { id: "nfp-2", title: "Execution", secondaryTitle: "Awareness & Engagement Strategies", description: "Marketing strategy, brand refresh, communications and messaging, target audience, media and digital presence.", icon: <Users /> },
-  { id: "nfp-11", title: "Execution", secondaryTitle: "Programs & Services", description: "Innovation workshops, create project frameworks with KPIs and messaging to drive impact & attract funding.", icon: <Lightbulb /> },
+  { id: "nfp-11", title: "Execution", secondaryTitle: "Program & Service Design", description: "Innovation workshops, create project frameworks with KPIs and messaging to drive impact & attract funding.", icon: <Lightbulb /> },
   { id: "nfp-13", title: "Execution", secondaryTitle: "On-demand Consultancy", description: "Flexible, strategic support when you need it, reduce staffing overheads while scaling impact.", icon: <Users /> },
 ];
 
