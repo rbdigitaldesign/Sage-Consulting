@@ -106,7 +106,7 @@ export default function NfpOverviewSection() {
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <EngageCard title="Discovery session" text="A quick consult to map your needs and next steps." cta serviceSlug="discovery-session"/>
           <EngageCard title="Sprint Projects" text="Focused 30/60/90-day engagements to solve specific challenges." cta serviceSlug="sprint-projects"/>
-          <EngageCard title="Ongoing Advisory & Project Management" text="Regular check-ins, project management, impact reporting, and strategy reviews." cta serviceSlug="ongoing-advisory"/>
+          <EngageCard title="Ongoing Advisory & Project Management" text="External expertise to run giving programs, and report impact." cta serviceSlug="ongoing-advisory"/>
         </div>
       </Motion>
     </section>
