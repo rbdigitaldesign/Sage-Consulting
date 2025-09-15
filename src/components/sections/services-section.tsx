@@ -8,67 +8,68 @@ import { CheckCircle, BarChart, Users, FileText, Rocket, Building, HeartHandshak
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { CategoryBadge } from "@/components/ui/category-badge";
 
 const corporateServicesStrategy = [
-  { id: "corp-1", title: "Strategy", secondaryTitle: "Social Impact Strategy", description: "Design a credible social impact strategy aligned with business objectives.", icon: <FileText /> },
-  { id: "corp-6", title: "Strategy", secondaryTitle: "Legacy Programs", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
+  { id: "corp-1", title: "Strategy", category: "Strategy", secondaryTitle: "Social Impact Strategy", description: "Design a credible social impact strategy aligned with business objectives.", icon: <FileText /> },
+  { id: "corp-6", title: "Strategy", category: "Strategy", secondaryTitle: "Legacy Programs", description: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
 ];
 
 const corporateServicesImpact = [
-    { id: "corp-2", title: "Impact", secondaryTitle: "Social Impact Programs", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
-    { id: "corp-4", title: "Impact", secondaryTitle: "Partnership Brokering", description: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <CheckCircle /> },
+    { id: "corp-2", title: "Impact", category: "Impact", secondaryTitle: "Social Impact Programs", description: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
+    { id: "corp-4", title: "Impact", category: "Impact", secondaryTitle: "Partnership Brokering", description: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <CheckCircle /> },
 ];
 
 const corporateServicesActivate = [
-    { id: "corp-3", title: "Activate", secondaryTitle: "Employee Engagement & Volunteering", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <HeartHandshake /> },
-    { id: "corp-5", title: "Activate", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
-    { id: "corp-9", title: "Activate", secondaryTitle: "Outsourced Specialist Expertise", description: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
-    { id: "corp-10", title: "Activate", secondaryTitle: "Stakeholder Engagement", description: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support", icon: <MessageSquare /> },
+    { id: "corp-3", title: "Activate", category: "Activate", secondaryTitle: "Employee Engagement & Volunteering", description: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <HeartHandshake /> },
+    { id: "corp-5", title: "Activate", category: "Activate", secondaryTitle: "Innovation Labs", description: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
+    { id: "corp-9", title: "Activate", category: "Activate", secondaryTitle: "Outsourced Specialist Expertise", description: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
+    { id: "corp-10", title: "Activate", category: "Activate", secondaryTitle: "Stakeholder Engagement", description: "Map, engage, and manage Not-For-Profit stakeholders to ensure alignment, buy-in, and long-term support", icon: <MessageSquare /> },
 ];
 
 const corporateServicesMeasure = [
-    { id: "corp-7", title: "Measure & Review", secondaryTitle: "Impact Measurement & Reporting", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
-    { id: "corp-8", title: "Measure & Review", secondaryTitle: "Impact Storytelling & Communications", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
+    { id: "corp-7", title: "Measure & Review", category: "Measure & Review", secondaryTitle: "Impact Measurement & Reporting", description: "Define clear metrics for Social ROI & impact, with transparent reporting frameworks.", icon: <BarChart /> },
+    { id: "corp-8", title: "Measure & Review", category: "Measure & Review", secondaryTitle: "Impact Storytelling & Communications", description: "Share social impact results with customers, boards, and stakeholders.", icon: <ClipboardList /> },
 ];
 
 const nfpServicesStrategy = [
-  { id: "nfp-6", title: "Strategy", secondaryTitle: "Strategic Growth & Planning", description: "Develop clear strategies, measurable goals, and an actionable business plan.", icon: <Target /> },
-  { id: "nfp-4", title: "Strategy", secondaryTitle: "Operational Efficiency & Governance Reviews", description: "Operational systems, staffing resources, risk review, processes and policy audits..", icon: <BarChart /> },
-  { id: "nfp-10", title: "Strategy", secondaryTitle: "Crisis and Change Management", description: "Rapid support and structured change plan direction.", icon: <GitBranch /> },
-  { id: "nfp-9", title: "Strategy", secondaryTitle: "Board Facilitation", description: "Strategic alignment, board effectiveness and goal-setting workshops and facilitation.", icon: <Shield /> },
+  { id: "nfp-6", title: "Strategy", category: "Strategy", secondaryTitle: "Strategic Growth & Planning", description: "Develop clear strategies, measurable goals, and an actionable business plan.", icon: <Target /> },
+  { id: "nfp-4", title: "Strategy", category: "Strategy", secondaryTitle: "Operational Efficiency & Governance Reviews", description: "Operational systems, staffing resources, risk review, processes and policy audits..", icon: <BarChart /> },
+  { id: "nfp-10", title: "Strategy", category: "Strategy", secondaryTitle: "Crisis and Change Management", description: "Rapid support and structured change plan direction.", icon: <GitBranch /> },
+  { id: "nfp-9", title: "Strategy", category: "Strategy", secondaryTitle: "Board Facilitation", description: "Strategic alignment, board effectiveness and goal-setting workshops and facilitation.", icon: <Shield /> },
 ];
 
 const nfpServicesExecution = [
-  { id: "nfp-8", title: "Execution", secondaryTitle: "Philanthropy & Major Donor Engagement", description: "Secure high-value relationships to attract lasting partnerships.", icon: <Gem /> },
-  { id: "nfp-2", title: "Execution", secondaryTitle: "Awareness & Engagement Strategies", description: "Marketing strategy, brand refresh, communications and messaging, target audience, media and digital presence.", icon: <Users /> },
-  { id: "nfp-11", title: "Execution", secondaryTitle: "Program & Service Design", description: "Innovation workshops, create project frameworks with KPIs and messaging to drive impact & attract funding.", icon: <Lightbulb /> },
-  { id: "nfp-13", title: "Execution", secondaryTitle: "On-demand Consultancy", description: "Flexible, strategic support when you need it, reduce staffing overheads while scaling impact.", icon: <Users /> },
+  { id: "nfp-8", title: "Execution", category: "Execution", secondaryTitle: "Philanthropy & Major Donor Engagement", description: "Secure high-value relationships to attract lasting partnerships.", icon: <Gem /> },
+  { id: "nfp-2", title: "Execution", category: "Execution", secondaryTitle: "Awareness & Engagement Strategies", description: "Marketing strategy, brand refresh, communications and messaging, target audience, media and digital presence.", icon: <Users /> },
+  { id: "nfp-11", title: "Execution", category: "Execution", secondaryTitle: "Program & Service Design", description: "Innovation workshops, create project frameworks with KPIs and messaging to drive impact & attract funding.", icon: <Lightbulb /> },
+  { id: "nfp-13", title: "Execution", category: "Execution", secondaryTitle: "On-demand Consultancy", description: "Flexible, strategic support when you need it, reduce staffing overheads while scaling impact.", icon: <Users /> },
 ];
 
 const nfpServicesImpactAndPrograms = [
-    { id: "nfp-1", title: "Impact & Innovation", secondaryTitle: "Fundraising & Diversification", description: "Grants, philanthropy, sponsorship, fundraising events, fee-for-service models and value-aligned partnerships.", icon: <DollarSign /> },
-    { id: "nfp-5", title: "Impact & Innovation", secondaryTitle: "Project Management & Delivery", description: "Project management from innovative concept to delivery - within budget and on time.", icon: <Briefcase /> },
+    { id: "nfp-1", title: "Impact & Innovation", category: "Impact & Innovation", secondaryTitle: "Fundraising & Diversification", description: "Grants, philanthropy, sponsorship, fundraising events, fee-for-service models and value-aligned partnerships.", icon: <DollarSign /> },
+    { id: "nfp-5", title: "Impact & Innovation", category: "Impact & Innovation", secondaryTitle: "Project Management & Delivery", description: "Project management from innovative concept to delivery - within budget and on time.", icon: <Briefcase /> },
 ];
 
 const nfpServicesMeasure = [
-    { id: "nfp-7", title: "Measure & Review", secondaryTitle: "Measure & Review", description: "Social Impact measures and outcomes, clear impact indicators, data collection and reporting cadence. ", icon: <ClipboardList /> },
-    { id: "nfp-12", title: "Measure & Review", secondaryTitle: "Impact Reporting Collateral", description: "Create stakeholder updates and annual reports that highlight outcomes and build trust.", icon: <FileText /> },
+    { id: "nfp-7", title: "Measure & Review", category: "Measure & Review", secondaryTitle: "Impact Measurement & Reporting", description: "Social Impact measures and outcomes, clear impact indicators, data collection and reporting cadence. ", icon: <ClipboardList /> },
+    { id: "nfp-12", title: "Measure & Review", category: "Measure & Review", secondaryTitle: "Impact Reporting Collateral", description: "Create stakeholder updates and annual reports that highlight outcomes and build trust.", icon: <FileText /> },
 ];
 
 const startupServices = [
-  { id: "su-1", title: "Test Your Idea", description: "Check if your concept stacks up with sector insights, competitor scans, common pitfalls, and clever shortcuts.", icon: <Rocket /> },
-  { id: "su-2", title: "Strategic Planning", description: "Turn your vision, mission, and values into a practical plan for growth.", icon: <BrainCircuit /> },
-  { id: "su-3", title: "Legal & Governance Foundations", description: "Get the essentials sorted — structure setup, ACNC registration, constitution, and board duties.", icon: <Scale /> },
-  { id: "su-4", title: "Funding Pathways & Revenue Streams", description: "Explore grants, philanthropy, sponsorship, fundraising, and creative ways to bring money in.", icon: <DollarSign /> },
-  { id: "su-5", title: "Pitch with Impact", description: "Craft decks and stories that grab attention and win over funders.", icon: <FileText /> },
-  { id: "su-6", title: "Network & Partnership Building", description: "Tap into our 250+ strong network for warm introductions and connections.", icon: <Network /> },
-  { id: "su-7", title: "Branding & Market Fit", description: "Define your identity, messaging, and place in the market.", icon: <Target /> },
-  { id: "su-8", title: "People Power (HR & Volunteers)", description: "Plan early roles, responsibilities, and volunteer needs to kickstart your team.", icon: <Users /> },
-  { id: "su-9", title: "Stakeholder & Community Engagement", description: "Map out who matters most, how to reach them, and when.", icon: <ClipboardList /> },
-  { id: "su-10", title: "Flexible Support", description: "On-demand expert help when you need it — cutting costs and speeding up launch.", icon: <BookUser /> }
+  { id: "su-1", title: "Test Your Idea", category: "Strategy", description: "Check if your concept stacks up with sector insights, competitor scans, common pitfalls, and clever shortcuts.", icon: <Rocket /> },
+  { id: "su-2", title: "Strategic Planning", category: "Strategy", description: "Turn your vision, mission, and values into a practical plan for growth.", icon: <BrainCircuit /> },
+  { id: "su-3", title: "Legal & Governance Foundations", category: "Strategy", description: "Get the essentials sorted — structure setup, ACNC registration, constitution, and board duties.", icon: <Scale /> },
+  { id: "su-4", title: "Funding Pathways & Revenue Streams", category: "Impact & Innovation", description: "Explore grants, philanthropy, sponsorship, fundraising, and creative ways to bring money in.", icon: <DollarSign /> },
+  { id: "su-5", title: "Pitch with Impact", category: "Execution", description: "Craft decks and stories that grab attention and win over funders.", icon: <FileText /> },
+  { id: "su-6", title: "Network & Partnership Building", category: "Execution", description: "Tap into our 250+ strong network for warm introductions and connections.", icon: <Network /> },
+  { id: "su-7", title: "Branding & Market Fit", category: "Execution", description: "Define your identity, messaging, and place in the market.", icon: <Target /> },
+  { id: "su-8", title: "People Power (HR & Volunteers)", category: "Execution", description: "Plan early roles, responsibilities, and volunteer needs to kickstart your team.", icon: <Users /> },
+  { id: "su-9", title: "Stakeholder & Community Engagement", category: "Execution", description: "Map out who matters most, how to reach them, and when.", icon: <ClipboardList /> },
+  { id: "su-10", title: "Flexible Support", category: "Execution", description: "On-demand expert help when you need it — cutting costs and speeding up launch.", icon: <BookUser /> }
 ];
 
-type Service = { id: string, title: string, secondaryTitle?: string, description: string, icon: React.ReactNode };
+type Service = { id: string, title: string, category: string, secondaryTitle?: string, description: string, icon: React.ReactNode };
 
 const ServiceCard = ({ 
     service, 
@@ -93,15 +94,18 @@ const ServiceCard = ({
             >
                 {/* Base Card */}
                 <Card className="flex h-full flex-col items-center justify-center text-center p-4">
-                    <CardHeader>
-                        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                            {service.icon}
-                        </div>
-                        <CardTitle className="font-headline text-xl">
-                            {service.title}
-                            {service.secondaryTitle && <div className="text-sm font-normal text-muted-foreground mt-1">{service.secondaryTitle}</div>}
-                        </CardTitle>
-                    </CardHeader>
+                     <div className="relative h-full w-full pt-8 sm:pt-10">
+                        <CategoryBadge label={service.category} />
+                        <CardHeader className="p-0">
+                            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                                {service.icon}
+                            </div>
+                            <CardTitle className="font-headline text-xl">
+                                {service.title}
+                                {service.secondaryTitle && <div className="text-sm font-normal text-muted-foreground mt-1">{service.secondaryTitle}</div>}
+                            </CardTitle>
+                        </CardHeader>
+                    </div>
                 </Card>
 
                 {/* Revealed Content Overlay */}
@@ -114,8 +118,11 @@ const ServiceCard = ({
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.4, ease: "easeInOut" }}
                     >
-                        <h3 className="font-headline text-xl font-bold text-primary">{service.secondaryTitle || service.title}</h3>
-                        <p className="mt-2 text-sm text-muted-foreground">{service.description}</p>
+                        <div className="relative h-full w-full pt-8 sm:pt-10">
+                            <CategoryBadge label={service.category} />
+                            <h3 className="font-headline text-xl font-bold text-primary">{service.secondaryTitle || service.title}</h3>
+                            <p className="mt-2 text-sm text-muted-foreground">{service.description}</p>
+                        </div>
                     </motion.div>
                 )}
                 </AnimatePresence>
