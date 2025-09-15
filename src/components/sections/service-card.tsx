@@ -49,7 +49,7 @@ export function ServiceCard({
   const dur = 0.22;
 
   return (
-    <li role="listitem" className={clsx("relative", className)}>
+    <li role="listitem" className={clsx("relative min-w-[20rem]", className)}>
       <div
         id={cardId}
         className={clsx(
@@ -115,7 +115,7 @@ export function ServiceCard({
                     </div>
 
                     {/* Title */}
-                    <h3 className="mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
+                    <h3 className="mt-3 px-2 text-center font-headline text-xl leading-snug tracking-tight text-foreground text-balance">
                       {title}
                     </h3>
 

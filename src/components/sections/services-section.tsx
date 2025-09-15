@@ -69,7 +69,12 @@ export function ServicesSection() {
         </div>
         <ul
             role="list"
-            className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+            className="
+    mx-auto max-w-7xl
+    grid gap-6
+    [grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))]
+    justify-items-stretch
+  "
         >
             {services.map((service) => (
                 <ServiceCard
