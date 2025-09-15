@@ -153,7 +153,7 @@ export default function ServicesPage() {
                             Our Services
                         </h1>
                         <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
-                            We help startups, not-for-profits, and corporates build strategies that maximise impact, funding, and sustainability. Whether you’re launching, scaling, or embedding social purpose into your business, our services are designed to meet you where you are.
+                            We help startups, established not-for-profits, and corporates build strategies that maximise social impact, funding, and sustainability. Whether you’re launching, scaling, or embedding social purpose into your business, our services are designed to meet you where you are.
                         </p>
                     </div>
                 </section>
