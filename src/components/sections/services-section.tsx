@@ -1,15 +1,13 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { useSegment } from "@/contexts/segment-context";
-import { cn } from "@/lib/utils";
 import { 
     BarChart, Users, FileText, Rocket, Building, HeartHandshake, Scale, DollarSign, Target, 
     ClipboardList, Briefcase, Award, Gem, Shield, GitBranch, Lightbulb, UserCheck, 
     MessageSquare, Network, BrainCircuit, BookUser 
 } from "lucide-react";
-import { ServiceCard } from "./service-card";
+import { ServiceCard } from "@/components/sections/service-card";
 
 const corporateServices = [
   { id: "corp-1", title: "Social Impact (CSR) Strategy", category: "Strategy", summary: "Design a credible social impact strategy aligned with business objectives.", icon: <FileText /> },
@@ -69,7 +67,10 @@ export function ServicesSection() {
             <h2 className="font-headline text-4xl font-bold text-primary">Our Services</h2>
             <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Practical strategies and solutions to bring clarity to your vision</p>
         </div>
-        <ul role="list" className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+        <ul
+            role="list"
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+        >
             {services.map((service) => (
                 <ServiceCard
                     key={service.id}

@@ -1,15 +1,18 @@
+
 "use client";
 
 import * as React from "react";
-import { useReducedMotion, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 
-type ServiceCardProps = {
-  id: string;
-  title: string;
-  summary?: string;
-  icon?: React.ReactNode;
-  category?: "Strategy" | "Execution" | "Impact & Innovation" | "Measure & Review";
+type Category = "Strategy" | "Execution" | "Impact & Innovation" | "Measure & Review";
+
+export type ServiceCardProps = {
+  id: string;                  // unique id
+  title: string;               // service name (front & expanded header)
+  summary?: string;            // short descriptive copy (expanded)
+  icon?: React.ReactNode;      // decorative icon (lucide/react)
+  category?: Category;         // badge text
   className?: string;
 };
 
@@ -21,124 +24,111 @@ export function ServiceCard({
   category,
   className,
 }: ServiceCardProps) {
+  const [open, setOpen] = React.useState(false);
   const reduce = useReducedMotion();
-  const [expanded, setExpanded] = React.useState(false);
-  const [coarse, setCoarse] = React.useState(false);
-  const panelId = `svc-panel-${id}`;
+  const contentId = `svc-content-${id}`;
 
-  React.useEffect(() => {
-    try { setCoarse(window.matchMedia("(pointer: coarse)").matches); } catch {}
-  }, []);
-
-  // close card when clicking anywhere outside the button
+  // Close if user clicks outside any card
   React.useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
-      const btn = document.getElementById(`svc-btn-${id}`);
-      if (btn && !btn.contains(e.target as Node)) setExpanded(false);
+      const el = document.getElementById(`svc-card-${id}`);
+      if (el && !el.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("click", onDocClick);
     return () => document.removeEventListener("click", onDocClick);
   }, [id]);
 
-  const onToggle = () => setExpanded(v => !v);
+  // Keyboard support
   const onKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggle(); }
-    if (e.key === "Escape") setExpanded(false);
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen((v) => !v);
+    }
+    if (e.key === "Escape") setOpen(false);
   };
-
-  const Front = reduce ? "div" : motion.div;
-  const Back  = reduce ? "div" : motion.div;
 
   return (
     <li role="listitem" className={clsx("relative", className)}>
-      <button
-        id={`svc-btn-${id}`}
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={panelId}
-        aria-describedby={`${panelId}-hint`}
-        onClick={onToggle}
-        onKeyDown={onKeyDown}
+      <div
+        id={`svc-card-${id}`}
         className={clsx(
-          "svc-card group relative grid w-full rounded-2xl bg-card p-6 text-left shadow-sm",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          // maintain consistent height so icons/titles align across rows
-          "min-h-[220px] sm:min-h-[236px]",
-          // hover/press animation (kept subtle)
-          "transition-transform duration-300 ease-out motion-reduce:transition-none",
-          "hover:shadow-md hover:-translate-y-0.5 hover:scale-[1.01]",
-          "focus-visible:shadow-md focus-visible:-translate-y-0.5 focus-visible:scale-[1.01]",
-          "active:scale-[0.99]",
-          coarse && "mobile-tap-hint"
+          "relative rounded-2xl bg-card shadow-sm ring-1 ring-black/5",
+          "transition-shadow hover:shadow-md focus-within:shadow-md"
         )}
       >
-        <div
+        {/* Persistent category badge (not animated) */}
+        {category && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
+          >
+            {category}
+          </span>
+        )}
+
+        {/* The clickable surface */}
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={contentId}
+          onClick={() => setOpen((v) => !v)}
+          onKeyDown={onKeyDown}
           className={clsx(
-            "relative h-full w-full",
-            !reduce && "preserve-3d transition-[transform] duration-500 ease-out",
-            !reduce && expanded && "[transform:rotateY(180deg)]"
+            "group grid w-full grid-rows-[64px_auto] items-start rounded-2xl p-6 text-left",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            "transition-transform duration-200 ease-out hover:-translate-y-[2px] active:translate-y-0"
           )}
         >
-          {/* FRONT — original look: icon → title → badge */}
-          <Front
-            className={clsx(
-              // three rows: icon row fixed, title, flexible spacer
-              "absolute inset-0 grid grid-rows-[64px_auto_1fr] justify-items-center items-start rounded-2xl bg-card px-2",
-              !reduce && "backface-hidden"
-            )}
-            aria-hidden={expanded}
-          >
-            {/* Icon (decorative) — fixed row height to align across grid */}
-            <div className="row-start-1 mt-1 grid h-16 place-items-center">
-              {icon ? (
-                <span aria-hidden="true" className="grid place-items-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground">
-                    <span aria-hidden="true">{icon}</span>
-                  </span>
-                </span>
-              ) : (
-                <span aria-hidden="true" className="h-14" />
-              )}
-            </div>
-
-            {/* Service title (centered, no duplicate headings anywhere) */}
-            <h3 className="row-start-2 mt-3 text-center font-headline text-xl sm:text-2xl leading-tight tracking-tight text-foreground">
-              {title}
-            </h3>
-
-            {/* Category badge (bottom-right; always visible) */}
-            {category && (
+          {/* Icon row (consistent sizing & alignment) */}
+          <div className="grid place-items-center">
+            {icon ? (
               <span
                 aria-hidden="true"
-                className="absolute bottom-3 right-3 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                className="grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground"
               >
-                {category}
+                {/* Ensure any SVG is decorative */}
+                <span aria-hidden="true" className="[&>svg]:h-6 [&>svg]:w-6">
+                  {icon}
+                </span>
               </span>
+            ) : (
+              <span aria-hidden="true" className="h-14" />
             )}
+          </div>
 
-            <span id={`${panelId}-hint`} className="sr-only">
-              Press Enter or Space to show more about {title}. Press Escape to collapse.
-            </span>
-          </Front>
+          {/* Title */}
+          <h3 className="mt-3 text-center font-headline text-xl leading-snug tracking-tight text-foreground">
+            {title}
+          </h3>
 
-          {/* BACK — details only (title shown once here) */}
-          <Back
-            id={panelId}
-            className={clsx(
-              "absolute inset-0 rounded-2xl bg-card p-5 text-foreground",
-              !reduce && "rotate-y-180 backface-hidden"
-            )}
-            aria-hidden={!expanded}
-            hidden={reduce ? !expanded : false}
-          >
-            <h4 className="font-headline text-lg md:text-xl">{title}</h4>
-            {summary && (
-              <p className="mt-2 text-sm md:text-base text-muted-foreground">{summary}</p>
-            )}
-            <p className="sr-only">Press Escape to collapse this panel.</p>
-          </Back>
-        </div>
-      </button>
+          {/* Invisible helper for SR users */}
+          <span className="sr-only">
+            Press Enter or Space to {open ? "collapse" : "expand"} details for {title}.
+          </span>
+        </button>
+
+        {/* Smooth expand/collapse (no flip). Keeps badge outside of animation. */}
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              id={contentId}
+              role="region"
+              aria-label={`${title} details`}
+              initial={reduce ? false : { height: 0, opacity: 0 }}
+              animate={reduce ? {} : { height: "auto", opacity: 1 }}
+              exit={reduce ? {} : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="overflow-hidden"
+            >
+              <div className="px-6 pb-6 pt-0">
+                  <p className="text-balance text-sm leading-relaxed text-muted-foreground text-center">
+                    {summary}
+                  </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </li>
   );
 }
