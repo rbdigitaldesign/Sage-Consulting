@@ -104,7 +104,7 @@ export default function CorporateOverviewSection() {
             <h3 className="font-headline text-3xl font-bold text-primary">Ways to Work with Us</h3>
         </div>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <EngageCard title="Social Impact Strategy Review" text="Rapid assessment of your social impact strategy, and suggested improvements and actions to increase impact and ROI." cta serviceSlug="strategy-review"/>
+          <EngageCard title="Social Impact Strategy Review" text="Assess and review your social impact strategy (CSR), with clear pathways to prioritise impact and ROI." cta serviceSlug="strategy-review"/>
           <EngageCard title="Grant, Impact or Legacy Program Sprint" text="Design a tailored, high-impact program with a clear activation plan." cta serviceSlug="program-sprint"/>
           <EngageCard title="Ongoing Advisory & Project Management" text="Regular check-ins, project management, impact reporting, and strategy reviews." cta serviceSlug="ongoing-advisory"/>
         </div>
