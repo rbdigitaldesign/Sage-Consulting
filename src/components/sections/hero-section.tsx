@@ -64,7 +64,7 @@ export function HeroSection() {
           </AudienceGuard>
           <AudienceGuard segment="NFP">
             <Image
-                src="https://i.imgur.com/c6bnbZK.gif"
+                src="https://i.imgur.com/WwaIxAR.jpeg"
                 alt="Non-profit team collaboration"
                 fill
                 className="object-cover object-center md:object-left"
