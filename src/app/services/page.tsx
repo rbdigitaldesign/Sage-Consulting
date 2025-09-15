@@ -22,14 +22,16 @@ const servicesData = {
   Startup: {
     title: "Charity Founders & Entrepreneurs",
     services: [
-      { title: "Idea Validation & Innovation Workshops", details: "Concept testing, sector insights, competitor analysis, common pitfalls & innovative shortcuts." },
-      { title: "Legal & Governance Setup", details: "Set up for ABN, ASIC, ACNC, DGR pathways, organisational structure, governance and Board formation (if required)." },
-      { title: "Strategic & Business Planning", details: "Create or review your vision & mission statements, value sets, KPIs, risk, governance and operational policies. 12 months to 5 year plans." },
-      { title: "Funding Pathways", details: "Grant mapping, philanthropy, fundraising campaigns and events, sponsorship, fee-for-service models, and innovative revenue streams." },
-      { title: "Market Positioning, Branding & Communications Guidance", details: "May include niche value proposition, key messaging development, brand identity and tone of voice, and a practical communications and media plan." },
-      { title: "Stakeholder & Community Engagement Planning", details: "Stakeholder mapping, outreach channels and cadence, engagement calendar and feedback loops." },
-      { title: "Roadmap Development", details: "From 30-day quick wins to 5-year growth strategies." },
-      { title: "Flexible Consultancy Support", details: "Fractional leadership, time-boxed sprints, and campaign and project support to reduce staffing costs and accelerate launch." }
+      { title: "Test Your Idea", details: "Check if your concept stacks up with sector insights, competitor scans, common pitfalls, and clever shortcuts." },
+      { title: "Strategic Planning", details: "Turn your vision, mission, and values into a practical plan for growth." },
+      { title: "Legal & Governance Foundations", details: "Get the essentials sorted — structure setup, ACNC registration, constitution, and board duties." },
+      { title: "Funding Pathways & Revenue Streams", details: "Explore grants, philanthropy, sponsorship, fundraising, and creative ways to bring money in." },
+      { title: "Pitch with Impact", details: "Craft decks and stories that grab attention and win over funders." },
+      { title: "Network & Partnership Building", details: "Tap into our 250+ strong network for warm introductions and connections." },
+      { title: "Branding & Market Fit", details: "Define your identity, messaging, and place in the market." },
+      { title: "People Power (HR & Volunteers)", details: "Plan early roles, responsibilities, and volunteer needs to kickstart your team." },
+      { title: "Stakeholder & Community Engagement", details: "Map out who matters most, how to reach them, and when." },
+      { title: "Flexible Support", details: "On-demand expert help when you need it — cutting costs and speeding up launch." }
     ],
   },
   NFP: {
