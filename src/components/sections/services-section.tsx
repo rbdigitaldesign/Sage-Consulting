@@ -92,17 +92,25 @@ function ServiceCard({
         )}
       >
         {/* FRONT */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-lg bg-card p-6 text-center [backface-visibility:hidden]">
-          <div className="absolute top-6 grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
-            {service.icon}
-          </div>
-          <h3 className="mt-16 font-headline text-2xl text-primary">{service.title}</h3>
+        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-xl bg-card p-6 text-center [backface-visibility:hidden]">
+          {service.icon ? (
+            <div
+              className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground mb-4 md:mb-5"
+            >
+              {service.icon}
+            </div>
+          ) : null}
+          <h3
+            className="font-headline text-lg sm:text-xl md:text-2xl leading-snug tracking-tight text-foreground text-center"
+          >
+            {service.title}
+          </h3>
           <CategoryBadge label={service.category} />
         </div>
 
         {/* BACK */}
-        <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-card p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <p className="text-xl text-muted-foreground">{service.description}</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-card p-6 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <p className="text-muted-foreground">{service.description}</p>
           <CategoryBadge label={service.category} />
         </div>
       </div>
