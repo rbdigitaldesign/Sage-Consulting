@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { SegmentProvider } from "@/contexts/segment-context";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
-import React from "react";
+import React, { Suspense } from "react";
 import { Inter, Manrope } from 'next/font/google';
+import GoogleAnalytics from "@/components/google-analytics";
 
 const inter = Inter({
   subsets: ['latin'],
@@ -62,6 +63,9 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Sage " />
       </head>
       <body className="font-body antialiased">
+        <Suspense>
+          <GoogleAnalytics />
+        </Suspense>
         <React.Suspense>
           <SegmentProvider>{children}</SegmentProvider>
         </React.Suspense>
