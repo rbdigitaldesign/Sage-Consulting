@@ -14,6 +14,7 @@ const corporateServices = [
   { id: "corp-6", title: "Legacy Programs", category: "Strategy", summary: "Build flagship initiatives that last beyond one-off campaigns.", icon: <Award /> },
   { id: "corp-2", title: "Social Impact Programs", category: "Impact & Innovation", summary: "Co-create high-impact social initiatives with clear goals and outcomes.", icon: <Users /> },
   { id: "corp-4", title: "Partnership Brokering", category: "Impact & Innovation", summary: "Match your organisation with like-minded NFP partners to build authentic, sustainable collaborations.", icon: <HeartHandshake /> },
+  { id: "corp-11", title: "Establish a Corporate Foundation", category: "Strategy", summary: "Build a lasting legacy by creating a structured foundation that channels your values into measurable community impact.", icon: <Building /> },
   { id: "corp-3", title: "Employee Engagement & Volunteering", category: "Execution", summary: "Workplace giving, volunteering, and team impact activities to strengthen culture and boost retention.", icon: <Users /> },
   { id: "corp-5", title: "Innovation Labs", category: "Execution", summary: "Innovation workshops to pilot new approaches with measurable benefits.", icon: <Rocket /> },
   { id: "corp-9", title: "Outsourced Specialist Expertise", category: "Execution", summary: "Fractional programme leads, advisory retainers, and innovation pods to reduce staffing costs while driving innovation.", icon: <UserCheck /> },
