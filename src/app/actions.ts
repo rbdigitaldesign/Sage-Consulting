@@ -7,15 +7,13 @@ import { personalizeConfirmationMessage } from "@/ai/flows/personalize-confirmat
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore, addDoc, collection, serverTimestamp } from "firebase/firestore";
 
-// Use the guaranteed-correct Firebase config
 const firebaseConfig = {
-  "projectId": "rikki-cooke-consulting",
-  "appId": "1:350137569451:web:8048ebae366514618067ee",
-  "storageBucket": "rikki-cooke-consulting.firebasestorage.app",
-  "apiKey": "AIzaSyDZQzBQBadScIZ1PdROJA9yuSCyZT-n05g",
-  "authDomain": "rikki-cooke-consulting.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "350137569451"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 
