@@ -1,6 +1,13 @@
 # Settings to manage and configure a Firebase App Hosting backend.
 # https://firebase.google.com/docs/app-hosting/configure
 
+env:
+  - variable: NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+    value: 6LcoLDItAAAAAGDy2HK0LchU_yK0LDpChd96SK3F
+    availability:
+      - BUILD
+      - RUNTIME
+
 runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
