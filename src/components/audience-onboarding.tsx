@@ -7,7 +7,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 type Option = {
-  id: "Startup" | "NFP" | "Corporate";
+  id: SegmentKey;
   title: string;
   subtitle: string;
   img: string;
@@ -49,14 +49,15 @@ export default function AudienceOnboardingOverlay() {
     }
   }, [isReady]);
 
-  const choose = (id: Option["id"]) => {
+  const choose = (id: SegmentKey) => {
     setSelected(id);
     setSegment(id);
     localStorage.setItem("sage.onboarded", "1");
+    // Close immediately for a snappy mobile feel
     setTimeout(() => {
       setOpen(false);
       document.body.style.overflow = "";
-    }, 350);
+    }, 300);
   };
 
   return (

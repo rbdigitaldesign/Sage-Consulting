@@ -1,16 +1,23 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { SiteLayout } from "@/components/layout/site-layout";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background text-center">
-      <h1 className="text-4xl font-bold text-primary mb-4">404 - Page Not Found</h1>
-      <p className="text-lg text-muted-foreground mb-8">
-        Oops! The page you are looking for does not exist.
-      </p>
-      <Button asChild>
-        <Link href="/">Go back home</Link>
-      </Button>
-    </div>
+    <SiteLayout>
+      <main className="container mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="text-3xl md:text-4xl font-headline text-primary">Page not found</h1>
+        <p className="mt-4 text-muted-foreground">
+          Sorry, we couldn’t find that page. Let’s get you back on track.
+        </p>
+        <div className="mt-8">
+          <Link
+            href="/"
+            className="inline-flex items-center rounded-lg bg-primary px-6 py-3 text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            Go back home
+          </Link>
+        </div>
+      </main>
+    </SiteLayout>
   );
 }

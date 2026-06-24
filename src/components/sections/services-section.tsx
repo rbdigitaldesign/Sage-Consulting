@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useSegment } from "@/contexts/segment-context";
