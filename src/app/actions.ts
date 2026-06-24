@@ -4,22 +4,6 @@
 import { z } from "zod";
 import { Resend } from 'resend';
 import { personalizeConfirmationMessage } from "@/ai/flows/personalize-confirmation-message";
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getFirestore, addDoc, collection, serverTimestamp } from "firebase/firestore";
-
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
-
-
-// Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
 
 const formSchema = z.object({
   firstName: z.string().min(2),
@@ -27,7 +11,7 @@ const formSchema = z.object({
   email: z.string().email(),
   phone: z.string().optional(),
   company: z.string().optional(),
-  message: z.string(), // Message is now optional
+  message: z.string(),
   audienceSegment: z.enum(['Corporate', 'NFP', 'Startup', 'Other']),
   services: z.array(z.string()),
   token: z.string(),
@@ -59,7 +43,6 @@ export async function submitContactForm(data: z.infer<typeof formSchema>) {
   try {
     const validatedData = formSchema.parse(data);
 
-    // Only verify reCAPTCHA in production
     if (process.env.NODE_ENV === 'production') {
       const recaptchaResult = await verifyRecaptcha(validatedData.token);
       if (!recaptchaResult.success) {
@@ -71,33 +54,20 @@ export async function submitContactForm(data: z.infer<typeof formSchema>) {
         console.error("Missing Resend environment variables");
         return { success: false, error: "Server configuration error. Could not send email." };
     }
-    
+
     const { firstName, lastName, email, phone, company, audienceSegment, services, message } = validatedData;
     const fullName = [firstName, lastName].filter(Boolean).join(' ');
-    
-    // Save to Firestore first
-    try {
-        await addDoc(collection(db, "contact-submissions"), {
-            ...validatedData,
-            createdAt: serverTimestamp(),
-        });
-    } catch (error) {
-        console.error("Firestore error:", error);
-        return { success: false, error: "There was an error saving your message to our records. Please try again." };
-    }
 
-    // Then, send email using Resend
+    const servicesHtml = services.length > 0
+      ? `<h2>Selected Services</h2><ul>${services.map(s => `<li>${s}</li>`).join('')}</ul>`
+      : '';
+
+    const messageHtml = message
+      ? `<h2>Message</h2><p>${message.replace(/\n/g, '<br>')}</p>`
+      : '';
+
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
-      
-      const servicesHtml = services.length > 0
-        ? `<h2>Selected Services</h2><ul>${services.map(s => `<li>${s}</li>`).join('')}</ul>`
-        : '';
-        
-      const messageHtml = message
-        ? `<h2>Message</h2><p>${message.replace(/\n/g, '<br>')}</p>`
-        : '';
-
       await resend.emails.send({
         from: 'Sage Consultancy <enquiries@sageconsultancy.au>',
         to: process.env.NEXT_PUBLIC_RESEND_EMAIL_TO!,
@@ -116,17 +86,19 @@ export async function submitContactForm(data: z.infer<typeof formSchema>) {
       });
     } catch (error) {
       console.error("Resend error:", error);
-      // Even if email fails, the data is saved, so we can return a partial success message.
-      return { success: false, error: "Your message was saved, but there was an error sending the email notification. Please contact us directly if you don't hear back." };
+      return { success: false, error: "There was an error sending your enquiry. Please try again or contact us directly." };
     }
-    
-    // Personalize the confirmation message using GenAI
-    const { personalizedMessage } = await personalizeConfirmationMessage({
-      audienceSegment: validatedData.audienceSegment,
-      messageContent: validatedData.message || 'Enquiry about selected services.',
-    });
 
-    return { success: true, message: personalizedMessage };
+    try {
+      const { personalizedMessage } = await personalizeConfirmationMessage({
+        audienceSegment: validatedData.audienceSegment,
+        messageContent: validatedData.message || 'Enquiry about selected services.',
+      });
+      return { success: true, message: personalizedMessage };
+    } catch {
+      return { success: true, message: "Thanks for reaching out — we'll be in touch soon." };
+    }
+
   } catch (error) {
     console.error("Form submission error:", error);
     if (error instanceof z.ZodError) {
